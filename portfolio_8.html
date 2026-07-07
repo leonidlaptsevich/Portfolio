@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonid Laptsevich — Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0d0f13;
+    --surface: #17191f;
+    --surface-hover: #1d2028;
+    --ink-line: rgba(255,255,255,0.07);
+    --paper: #f2ede2;
+    --gold: #e0ac57;
+    --gold-dim: #a9803e;
+    --slate: #7fa3b6;
+    --text: #f2f1ee;
+    --text-dim: #98a0ac;
+    --text-faint: #5c6472;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --max: 900px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+    --shadow-lg: 0 20px 48px rgba(0,0,0,0.4);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.005em;
+  }
+  a{ color:inherit; }
+  ::selection{ background:var(--gold); color:var(--ink); }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  .nav-outer{ position:sticky; top:0; z-index:50; padding:18px 20px 0; }
+  nav{
+    max-width:var(--max); margin:0 auto;
+    background:rgba(23,25,31,0.72);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:100px;
+    box-shadow:var(--shadow-md);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:56px; padding:0 24px; max-width:none; }
+  .nav-name{ font-family:var(--serif); font-weight:600; font-size:1rem; letter-spacing:0.005em; }
+  .nav-links{ display:flex; gap:28px; list-style:none; font-size:0.85rem; }
+  .nav-links a{ text-decoration:none; color:var(--text-dim); transition:color 0.3s var(--ease); }
+  .nav-links a:hover{ color:var(--gold); }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:18px; display:block;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:96px 0; }
+  section.alt{ background:var(--surface); }
+  .section-head{ margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  .section-head h2{
+    font-family:var(--serif); font-weight:600; font-size:clamp(1.9rem, 3.8vw, 2.6rem);
+    letter-spacing:-0.02em;
+  }
+  .section-head p{ color:var(--text-dim); margin-top:10px; max-width:520px; font-size:0.95rem; }
+
+  /* ---------- SAMPLE CARDS ---------- */
+  .samples{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .samples{ grid-template-columns:1fr; } }
+  .sample-card{
+    display:block; text-decoration:none;
+    background:var(--surface); border:1px solid var(--ink-line);
+    border-radius:18px; padding:24px;
+    transition:transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .sample-card:hover{
+    transform:translateY(-4px) scale(1.01);
+    box-shadow:var(--shadow-md);
+    background:var(--surface-hover);
+  }
+  .featured-wrap{ grid-column:1 / -1; position:relative; }
+  .sample-card.featured{
+    background:linear-gradient(150deg, var(--surface-hover), var(--surface));
+    border-color:rgba(224,172,87,0.3);
+    padding:30px;
+  }
+  .case-jump{
+    position:absolute; top:-13px; right:26px;
+    background:var(--gold); color:var(--ink);
+    font-family:var(--mono); font-size:0.68rem; font-weight:500;
+    padding:8px 16px; border-radius:100px;
+    text-decoration:none; box-shadow:var(--shadow-sm);
+    transition:transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  .case-jump:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  @media (max-width:520px){
+    .case-jump{ position:static; display:inline-block; margin-top:12px; }
+  }
+  .sample-card.featured .sample-title{ font-size:1.4rem; }
+  .sample-card.featured .sample-link{ color:var(--gold); font-weight:500; }
+  .sample-kind{
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--slate); display:block; margin-bottom:10px;
+  }
+  .sample-title{ font-family:var(--serif); font-size:1.1rem; font-weight:600; color:var(--text); letter-spacing:-0.01em; }
+  .sample-desc{ color:var(--text-dim); font-size:0.87rem; margin-top:6px; }
+  .sample-link{ font-family:var(--mono); font-size:0.75rem; color:var(--gold); margin-top:16px; display:inline-block; }
+
+  /* ---------- CASE STUDIES ---------- */
+  .case{
+    background:var(--surface); border:1px solid var(--ink-line);
+    border-radius:20px;
+    margin-bottom:16px; overflow:hidden;
+    scroll-margin-top:110px;
+    transition:box-shadow 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .case:hover{ box-shadow:var(--shadow-md); }
+  .case.open{ background:var(--surface-hover); }
+  .case-head{
+    padding:28px; cursor:pointer; display:flex; justify-content:space-between;
+    align-items:flex-start; gap:20px;
+  }
+  .case-head:hover .case-title{ color:var(--gold); }
+  .case-title{ font-family:var(--serif); font-weight:600; font-size:1.32rem; letter-spacing:-0.01em; transition:color 0.3s var(--ease); }
+  .case-toggle{
+    font-family:var(--mono); font-size:1.1rem; color:var(--gold); flex-shrink:0;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; background:rgba(224,172,87,0.12);
+    transition:transform 0.4s var(--ease), background 0.3s var(--ease);
+  }
+  .case.open .case-toggle{ transform:rotate(45deg); background:rgba(224,172,87,0.22); }
+  .case-stats{
+    display:flex; gap:32px; flex-wrap:wrap; padding:0 28px 24px;
+  }
+  .stat-num{ font-family:var(--mono); font-size:1.3rem; color:var(--gold); }
+  .stat-label{ font-family:var(--mono); font-size:0.66rem; color:var(--text-faint); letter-spacing:0.06em; text-transform:uppercase; }
+  .case-body{ display:none; padding:4px 28px 32px; color:var(--text-dim); font-size:0.95rem; }
+  .case.open .case-body{ display:block; }
+  .case-body h4{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--slate); margin:22px 0 8px;
+  }
+  .case-body h4:first-child{ margin-top:0; }
+  .case-body p{ margin-bottom:12px; }
+  .case-body ul{ padding-left:18px; margin-bottom:12px; }
+  .case-body li{ margin-bottom:5px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:64px 0 90px; }
+  footer h2{ font-family:var(--serif); font-weight:600; font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:16px; }
+  footer p{ color:var(--text-dim); max-width:440px; margin-bottom:26px; }
+  .footer-meta{ font-family:var(--mono); font-size:0.78rem; color:var(--text-faint); margin-top:8px; }
+</style>
+</head>
+<body>
+
+<div class="nav-outer">
+<nav>
+  <div class="wrap">
+    <span class="nav-name">Leonid Laptsevich</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#samples">Samples</a></li>
+      <li><a href="#work">Case studies</a></li>
+    </ul>
+  </div>
+</nav>
+</div>
+
+<section id="about" style="padding-top:64px; padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+    </div>
+    <p style="color:var(--text-dim); max-width:620px;">Senior copywriter and content strategist with 4+ years in fintech. Worked across SEO, email/CRM (including large campaigns in Bloomreach), landing pages, paid ads, social, and ASO, while also leading a copywriting team. My biggest strength is turning the rawest idea into clear, performance-oriented content.</p>
+    <p style="font-family:var(--mono); font-size:0.82rem; color:var(--text-faint); margin-top:18px;">
+      Belgrade, Serbia · <a href="mailto:leonidlapcevich@gmail.com" style="color:var(--gold);">leonidlapcevich@gmail.com</a> · <a href="https://www.linkedin.com/in/leonid-laptsevich-a545093b0/" target="_blank" rel="noopener" style="color:var(--gold);">LinkedIn</a>
+    </p>
+  </div>
+</section>
+
+<section id="samples" style="padding-top:44px;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Samples</h2>
+    </div>
+    <div class="samples">
+      <div class="featured-wrap">
+        <a class="sample-card featured" href="https://www.figma.com/design/276tFcJUFdZb6xxPwFv0Ro/Untitled?node-id=1-252&t=9P2H4Sy0bgChjtfG-1" target="_blank" rel="noopener">
+          <span class="sample-kind">Email / CRM</span>
+          <div class="sample-title">Weekly Digest — quarterly iterations</div>
+          <span class="sample-link">figma.com →</span>
+        </a>
+        <a class="case-jump" href="#case-digest" onclick="openCase('case-digest')">Learn more about the project in Case studies →</a>
+      </div>
+      <a class="sample-card" href="https://www.lcfc.com/media-article/LCFC-and-FBS-Launch-New-Campaign!" target="_blank" rel="noopener">
+        <span class="sample-kind">Campaign launch article</span>
+        <div class="sample-title">Leicester City × FBS</div>
+        <span class="sample-link">lcfc.com →</span>
+      </a>
+      <a class="sample-card" href="https://fbs.com/fbs-academy/traders-blog/how-to-start-trading-forex-in-dubai" target="_blank" rel="noopener">
+        <span class="sample-kind">SEO article</span>
+        <div class="sample-title">How to start trading Forex in Dubai</div>
+        <span class="sample-link">fbs.com →</span>
+      </a>
+      <a class="sample-card" href="https://www.instagram.com/p/DGVfR4PqmOF/?hl=en" target="_blank" rel="noopener">
+        <span class="sample-kind">Short-form video script</span>
+        <div class="sample-title">AI-trading feature launch</div>
+        <span class="sample-link">instagram.com →</span>
+      </a>
+      <a class="sample-card" href="https://www.youtube.com/watch?v=k_MzZbd4bzA&t=225s" target="_blank" rel="noopener">
+        <span class="sample-kind">Long-form video script</span>
+        <div class="sample-title">Forex trading for novices</div>
+        <span class="sample-link">youtube.com →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Case studies</h2>
+    </div>
+
+    <div class="case" id="case-digest">
+      <div class="case-head" onclick="toggleCase('case-digest')">
+        <div>
+          <div class="case-title">Weekly Digest: content &amp; UX evolution</div>
+        </div>
+        <div class="case-toggle">+</div>
+      </div>
+      <div class="case-stats">
+        <div><span class="stat-num">20%</span><div class="stat-label">Open rate, up from 8.69%</div></div>
+        <div><span class="stat-num">3%</span><div class="stat-label">CTR, up from 1.17%</div></div>
+        <div><span class="stat-num">~3M</span><div class="stat-label">Trader audience</div></div>
+      </div>
+      <div class="case-body">
+        <h4>Context</h4>
+        <p>A weekly informational email for a global fintech audience of around 3 million traders, combining market context, economic events, trade ideas, product features, promotions, and education. Sent on a fixed cadence, which meant the real challenge wasn't writing one good email. It was keeping the format clear and trustworthy over time.</p>
+        <h4>Role</h4>
+        <p>I wrote and maintained the digest's structure, and ran quarterly content and UX reviews looking at how people actually interacted with each block.</p>
+        <h4>What I looked at</h4>
+        <ul>
+          <li>How people scan and scroll through the email</li>
+          <li>How the subject line and pre-header get read</li>
+          <li>Where clicks land across different blocks</li>
+          <li>Which sections carry real value versus just visual weight</li>
+          <li>How block order changes engagement with the rest of the content</li>
+        </ul>
+        <h4>Changes I made</h4>
+        <p>A "Top Gainers / Top Losers" block looked useful but consistently underperformed while taking up a lot of space. I replaced it with a compact Economic Calendar highlights block built around weekly strategy selection.</p>
+        <p>I also noticed promotional blocks near the top pulled people straight to "Log in" or "Deposit," which inflated headline clicks but cut engagement with everything after it. I moved the opening toward context and value, and pushed promotions further down. Later, I added a block previewing a premium analytics report inside the email itself, so people could see the value before being asked to upgrade.</p>
+        <h4>How I think about it</h4>
+        <p>In a regulated, information-heavy environment, small and thoughtful iterations beat aggressive optimization. Long-term trust matters more than a short-term spike in clicks.</p>
+      </div>
+    </div>
+
+    <div class="case" id="case-tradeaid">
+      <div class="case-head" onclick="toggleCase('case-tradeaid')">
+        <div>
+          <div class="case-title">Trade &amp; Aid: campaign concept &amp; verbal identity ownership</div>
+        </div>
+        <div class="case-toggle">+</div>
+      </div>
+      <div class="case-stats">
+        <div><span class="stat-num">29,000+</span><div class="stat-label">Participants</div></div>
+        <div><span class="stat-num">17</span><div class="stat-label">Countries</div></div>
+        <div><span class="stat-num">$62,000</span><div class="stat-label">Raised</div></div>
+        <div><span class="stat-num">~5,000</span><div class="stat-label">People helped</div></div>
+      </div>
+      <div class="case-body">
+        <h4>Context</h4>
+        <p>Trade &amp; Aid was a global charity campaign run by an international fintech company during Ramadan, combining commercial participation with a social impact goal.</p>
+        <h4>Role</h4>
+        <p>I named the campaign, wrote the slogan, set the tone of voice, and coordinated wording across every channel it appeared on.</p>
+        <h4>The challenge</h4>
+        <p>The messaging had to feel genuine instead of opportunistic, stay culturally appropriate during a religious period, and remain compliant in a regulated fintech environment. All at once.</p>
+        <h4>How I approached it</h4>
+        <ul>
+          <li>Kept the name simple and literal rather than clever</li>
+          <li>Avoided emotional pressure or exaggerated language</li>
+          <li>Focused on measurable impact rather than a storytelling arc</li>
+        </ul>
+        <p>The goal was to say clearly what the campaign does, without overselling why it should matter to someone. The core voice stayed consistent but adapted to each channel's format and audience without splintering into different campaigns.</p>
+      </div>
+    </div>
+
+    <div class="case" id="case-aiguide">
+      <div class="case-head" onclick="toggleCase('case-aiguide')">
+        <div>
+          <div class="case-title">AI-assisted copywriting: internal usage guide</div>
+        </div>
+        <div class="case-toggle">+</div>
+      </div>
+      <div class="case-stats">
+        <div><span class="stat-num">4</span><div class="stat-label">Core working principles</div></div>
+      </div>
+      <div class="case-body">
+        <h4>Context</h4>
+        <p>The marketing team produced English-language copy across several channels, and most contributors weren't native English speakers. AI tools were already part of the workflow, but without any shared approach, which led to uneven results.</p>
+        <h4>Role</h4>
+        <p>I built an internal guide for using ChatGPT as a writing assistant: for drafting, editing, and ideation, not as a replacement for the copywriter's judgment.</p>
+        <h4>What it covered</h4>
+        <ul>
+          <li>Drafting and refining marketing copy</li>
+          <li>Checking tone and naturalness in English</li>
+          <li>Translating without losing a native feel</li>
+          <li>Brainstorming past writer's block</li>
+        </ul>
+        <h4>The non-negotiables</h4>
+        <p>AI is an assistant, not an author. Context matters more than the prompt. Iteration beats a one-shot output. The final call always stays with a person.</p>
+        <h4>Outcome</h4>
+        <p>A shared baseline that cut friction in everyday writing and made output more consistent, without flattening it into generic AI copy.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-meta">LEONID LAPTSEVICH · COPYWRITER</div>
+  </div>
+</footer>
+
+<script>
+  function toggleCase(id){
+    document.getElementById(id).classList.toggle('open');
+  }
+  function openCase(id){
+    document.getElementById(id).classList.add('open');
+  }
+  // open the first case by default
+  document.getElementById('case-digest').classList.add('open');
+
+  // subtle scroll reveal
+  const revealEls = document.querySelectorAll('.sample-card, .case');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    revealEls.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>
